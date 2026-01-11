@@ -2,7 +2,7 @@
 
 Ce projet implémente un service gRPC pour la gestion de comptes bancaires en utilisant Spring Boot, Protocol Buffers (Protobuf), et une base de données H2.
 
-## 🎯 Objectifs
+##  Objectifs
 
 - Configurer un projet Spring Boot avec gRPC
 - Définir un service gRPC avec Protocol Buffers
@@ -10,14 +10,14 @@ Ce projet implémente un service gRPC pour la gestion de comptes bancaires en ut
 - Intégrer une base de données H2 avec Spring Data JPA
 - Tester le service avec BloomRPC (ou un autre client gRPC)
 
-## 📋 Prérequis
+##  Prérequis
 
 - **Java 20** ou supérieur
 - **Maven 3.6+**
 - **IDE** (IntelliJ IDEA, Eclipse, VS Code, etc.)
 - **BloomRPC** (optionnel, pour tester le service)
 
-## 🚀 Installation et Démarrage
+##  Installation et Démarrage
 
 ### 1. Cloner ou télécharger le projet
 
@@ -56,36 +56,11 @@ Pour visualiser la base de données :
 
 ## 📁 Structure du Projet
 
-```
-src/
-├── main/
-│   ├── java/ma/projet/grpc/
-│   │   ├── entities/           # Entités JPA
-│   │   │   └── Compte.java
-│   │   ├── repositories/       # Interfaces Repository
-│   │   │   └── CompteRepository.java
-│   │   ├── services/           # Services métier
-│   │   │   └── CompteService.java
-│   │   ├── controllers/        # Implémentations gRPC
-│   │   │   └── CompteServiceImpl.java
-│   │   └── GrpcApplication.java  # Classe principale
-│   ├── proto/                  # Fichiers Protobuf
-│   │   └── CompteService.proto
-│   └── resources/
-│       └── application.properties
-└── pom.xml
-```
+<img width="502" height="670" alt="Capture d’écran 2026-01-11 à 11 48 02" src="https://github.com/user-attachments/assets/c1acc1f6-a1aa-4afe-add7-571d24db2fbc" />
 
-## 🔧 Technologies Utilisées
 
-- **Spring Boot 3.1.0** : Framework Java pour créer des applications
-- **gRPC 1.53.0** : Framework RPC pour les communications
-- **Protocol Buffers 3.22.0** : Format de sérialisation des données
-- **Spring Data JPA** : Abstraction pour l'accès aux données
-- **H2 Database** : Base de données en mémoire
-- **Lombok** : Réduction du code boilerplate (optionnel)
 
-## 📡 Service gRPC
+##  Service gRPC
 
 Le service `CompteService` expose 4 méthodes :
 
@@ -120,7 +95,7 @@ Crée un nouveau compte bancaire.
 
 **Réponse** : `SaveCompteResponse` contenant le compte créé avec son ID
 
-## 🧪 Tester avec BloomRPC
+##  Tester avec BloomRPC
 
 ### 1. Installer BloomRPC
 
@@ -200,7 +175,7 @@ java -jar target/grpc-service-1.0.0.jar
 mvn clean
 ```
 
-## 📝 Notes Importantes
+##  Notes Importantes
 
 1. **Génération des classes Protobuf** : Les classes Java sont générées automatiquement lors de la compilation Maven (`mvn compile`). Elles se trouvent dans `target/generated-sources/protobuf/java/`.
 
@@ -216,7 +191,7 @@ mvn clean
    - **Services** : Logique métier
    - **Controllers (gRPC)** : Point d'entrée des requêtes gRPC
 
-## 🐛 Résolution de Problèmes
+##  Résolution de Problèmes
 
 ### Erreur : "Classes Protobuf non trouvées"
 ```bash
@@ -237,18 +212,3 @@ java -version
 ```
 Assurez-vous d'utiliser Java 20 ou supérieur.
 
-## 📚 Ressources
-
-- [Documentation gRPC](https://grpc.io/docs/)
-- [Documentation Protocol Buffers](https://protobuf.dev/)
-- [Documentation Spring Boot](https://spring.io/projects/spring-boot)
-- [Documentation Spring Data JPA](https://spring.io/projects/spring-data-jpa)
-- [BloomRPC GitHub](https://github.com/uw-labs/bloomrpc)
-
-## 👤 Auteur
-
-Projet réalisé dans le cadre du TP 18 - Architecture Microservices
-
-## 📄 Licence
-
-Ce projet est à des fins éducatives.

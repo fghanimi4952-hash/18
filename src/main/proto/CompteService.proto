@@ -1,0 +1,92 @@
+// Syntaxe Protobuf version 3
+syntax = "proto3";
+
+// Configuration Java : spécifie le package pour les classes générées
+option java_package = "ma.projet.grpc.stubs";
+// Génère plusieurs fichiers Java au lieu d'un seul fichier monolithique
+option java_multiple_files = true;
+
+// Enumération pour le type de compte bancaire
+enum TypeCompte {
+    COURANT = 0;  // Compte courant
+    EPARGNE = 1;  // Compte épargne
+}
+
+// Message représentant un compte bancaire
+message Compte {
+    string id = 1;              // Identifiant unique du compte
+    float solde = 2;            // Solde du compte
+    string dateCreation = 3;    // Date de création du compte
+    TypeCompte type = 4;        // Type de compte (COURANT ou EPARGNE)
+}
+
+// Message pour la requête de création ou mise à jour d'un compte
+message CompteRequest {
+    float solde = 1;            // Solde initial du compte
+    string dateCreation = 2;    // Date de création
+    TypeCompte type = 3;        // Type de compte
+}
+
+// Message pour les statistiques de solde
+message SoldeStats {
+    int32 count = 1;     // Nombre total de comptes
+    float sum = 2;       // Somme des soldes
+    float average = 3;   // Moyenne des soldes
+}
+
+// Messages pour les requêtes et réponses du service gRPC
+
+// Requête pour obtenir tous les comptes
+message GetAllComptesRequest {
+    // Aucun paramètre requis
+}
+
+// Réponse contenant la liste des comptes
+message GetAllComptesResponse {
+    repeated Compte comptes = 1;  // Liste de tous les comptes
+}
+
+// Requête pour obtenir un compte par ID
+message GetCompteByIdRequest {
+    string id = 1;  // Identifiant du compte recherché
+}
+
+// Réponse contenant le compte demandé
+message GetCompteByIdResponse {
+    Compte compte = 1;  // Le compte trouvé
+}
+
+// Requête pour obtenir les statistiques de solde
+message GetTotalSoldeRequest {
+    // Aucun paramètre requis
+}
+
+// Réponse contenant les statistiques de solde
+message GetTotalSoldeResponse {
+    SoldeStats stats = 1;  // Statistiques calculées
+}
+
+// Requête pour sauvegarder un compte (création ou mise à jour)
+message SaveCompteRequest {
+    CompteRequest compte = 1;  // Données du compte à sauvegarder
+}
+
+// Réponse contenant le compte sauvegardé
+message SaveCompteResponse {
+    Compte compte = 1;  // Le compte sauvegardé avec son ID généré
+}
+
+// Définition du service gRPC correspondant aux opérations sur les comptes
+service CompteService {
+    // Récupère tous les comptes
+    rpc AllComptes(GetAllComptesRequest) returns (GetAllComptesResponse);
+    
+    // Récupère un compte par son identifiant
+    rpc CompteById(GetCompteByIdRequest) returns (GetCompteByIdResponse);
+    
+    // Calcule les statistiques globales sur les soldes
+    rpc TotalSolde(GetTotalSoldeRequest) returns (GetTotalSoldeResponse);
+    
+    // Sauvegarde un nouveau compte (création)
+    rpc SaveCompte(SaveCompteRequest) returns (SaveCompteResponse);
+}
